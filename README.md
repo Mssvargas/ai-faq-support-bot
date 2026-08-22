@@ -19,22 +19,51 @@ com um FAQ ou política de atendimento.
    em pedaços menores e indexa com TF-IDF (scikit-learn). Não depende de
    nenhuma API paga para essa parte — roda 100% local.
 2. **Resposta (`app.py`)** — quando o cliente pergunta algo, o sistema
-   busca os trechos mais relevantes dos documentos e manda pro Claude
-   (Anthropic) junto com a pergunta, instruindo o modelo a responder
+   busca os trechos mais relevantes dos documentos e manda pra IA
+   (Groq primeiro, Gemini como reserva se a Groq falhar ou não tiver
+   chave) junto com a pergunta, instruindo o modelo a responder
    *apenas* com base nesse contexto (e admitir quando não sabe).
-3. **Interface (`static/index.html`)** — chat simples, sem framework.
+3. **Interface (`static/index.html`)** — chat simples, sem framework, com
+   botão de nova conversa e modo escuro.
+4. **Histórico (`conversas.jsonl` + `/admin`)** — toda pergunta/resposta
+   é gravada num arquivo local. A dona do negócio revisa em
+   `/admin` (protegido por usuário/senha); o cliente nunca vê o
+   histórico de ninguém, só a própria conversa enquanto acontece na tela.
 
 ## Como rodar
 
 ```bash
 pip install -r requirements.txt
-cp .env.example .env        # cole sua chave da Anthropic no .env
+cp .env.example .env        # cole sua chave da Groq/Gemini e defina ADMIN_USER/ADMIN_PASSWORD
 uvicorn app:app --reload
 ```
 
-Abra http://127.0.0.1:8000
+Abra <http://127.0.0.1:8000> (chat) e <http://127.0.0.1:8000/admin> (histórico, pede login).
 
-Chave de API grátis/paga em: https://console.anthropic.com
+Basta uma das duas chaves de IA pra funcionar (as duas têm plano gratuito):
+- Groq: <https://console.groq.com/keys>
+- Gemini: <https://aistudio.google.com/apikey>
+
+## Publicar online (Render)
+
+O projeto já vem com `render.yaml` pronto (Render lê esse arquivo
+sozinho — é o formato "Blueprint"):
+
+1. Crie uma conta grátis em <https://render.com> (dá pra entrar direto
+   com GitHub).
+2. **New +** → **Blueprint** → selecione o repositório
+   `ai-faq-support-bot`.
+3. O Render lê o `render.yaml` e já propõe o serviço certo — só peça
+   pra criar.
+4. Ele vai pedir os 4 valores que ficaram marcados como secretos:
+   `GROQ_API_KEY`, `GEMINI_API_KEY` (opcional), `ADMIN_USER` e
+   `ADMIN_PASSWORD` — cole os mesmos que você usa no `.env` local.
+5. Deploy automático. A URL pública fica em algo como
+   `https://ai-support-bot.onrender.com`.
+
+No plano gratuito o serviço "dorme" depois de ~15 min sem acesso, e a
+primeira visita depois disso demora uns 20-30s pra acordar — normal
+pra portfólio, não recomendado pra produção real sem upgrade de plano.
 
 ## Adaptar para um cliente real
 
@@ -44,7 +73,7 @@ e o prompt já generalizam.
 
 ## Stack
 
-Python, FastAPI, scikit-learn (TF-IDF), Anthropic API (Claude Haiku).
+Python, FastAPI, scikit-learn (TF-IDF), Groq + Gemini (APIs gratuitas).
 
 ## Como usar isso no perfil freelancer
 

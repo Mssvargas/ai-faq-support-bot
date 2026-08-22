@@ -1,4 +1,5 @@
 .env
+conversas.jsonl
 __pycache__/
 *.pyc
 .venv/
