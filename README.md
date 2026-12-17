@@ -83,3 +83,14 @@ Python, FastAPI, scikit-learn (TF-IDF), Groq + Gemini (APIs gratuitas).
   no conteúdo do seu negócio — sem alucinação, com fonte citada."*
 - Esse é o tipo de projeto que mapeia direto pra vagas de "AI chatbot",
   "customer support automation" e "AI integration" no Upwork.
+
+## Identidade visual e contato
+
+As telas seguem o design system da **Argúcia Dados e Decisões**: fundo escuro, latão como
+única cor de destaque, fonte Inter e o logo da marca. O botão no topo troca para o tema claro.
+
+- Site: <https://arguciadados.com.br>
+- WhatsApp: [(54) 99115-6533](https://wa.me/5554991156533)
+- E-mail: <contato@arguciadados.com.br>
+- LinkedIn: <https://linkedin.com/in/marlonssv>
+- GitHub: <https://github.com/Mssvargas>
