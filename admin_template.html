@@ -9,23 +9,28 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' width='32' height='32'%3E%3Cpath d='M30 25.5H70L88 43.5L50 89.5L12 43.5Z' style='fill:%23D8B65C'/%3E%3Cpolygon points='38,43.5 50,25.5 62,43.5' style='fill:%23F3E2A6'/%3E%3C/svg%3E">
 <style>
-  /* Argúcia Dados e Decisões: claro por padrão, escuro pelo botão */
+  /* Argúcia Dados e Decisões: claro por padrão (o mesmo do site: petróleo, grafite e dourado só no logo), escuro pelo botão */
   .viz-root {
     color-scheme: light;
     --surface-1:      #ffffff;
     --surface-page:   #f7f9fa;
-    --page-gradient:  radial-gradient(70% 420px at 50% 0%, rgba(168,134,47,0.10), transparent 70%), #f7f9fa;
+    --page-gradient:  radial-gradient(60% 420px at 50% 0%, rgba(49,195,214,0.16), transparent 70%),
+                      linear-gradient(rgba(7,40,55,0.055) 1px, transparent 1px) 0 0 / 36px 36px,
+                      linear-gradient(90deg, rgba(7,40,55,0.055) 1px, transparent 1px) 0 0 / 36px 36px,
+                      #f7f9fa;
     --text-primary:   #07090b;
     --text-secondary: #3b464c;
     --text-muted:     #5e6b72;
     --grid:           #e3e8eb;
     --baseline:       #aebac0;
     --border:         #dce3e7;
-    --series-1:       #8a6a1f;
-    --series-1-wash:  rgba(138,106,31,0.09);
-    --series-1-track: #ece2c4;
-    --bar-base:       #c3ccd1;
+    --series-1:       #0a6a7c;
+    --series-1-wash:  rgba(49,195,214,0.10);
+    --series-1-track: #d3ecf1;
+    --bar-base:       #b8c4ca;
     --on-accent:      #ffffff;
+    --btn-bg:         #0b1215;
+    --btn-ink:        #ffffff;
     --good-text:      #1f7a52;
     --slot-orange:    #b8324a;
     --slot-aqua:      #1f7a52;
@@ -51,6 +56,8 @@
     --series-1-track: rgba(216,182,92,0.18);
     --bar-base:       #3a4448;
     --on-accent:      #0b0d11;
+    --btn-bg:         #d8b65c;
+    --btn-ink:        #0b0d11;
     --good-text:      #35c98a;
     --slot-orange:    #f06c80;
     --slot-aqua:      #35c98a;
