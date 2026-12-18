@@ -10,9 +10,6 @@ desde que os documentos já venham organizados em perguntas e respostas
 """
 from pathlib import Path
 
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics.pairwise import cosine_similarity
-
 # palavras funcionais em português que só adicionam ruído na comparação
 # por similaridade (o sklearn só traz stopwords em inglês por padrão)
 STOPWORDS_PT = [
@@ -22,6 +19,7 @@ STOPWORDS_PT = [
     "mas", "ou", "o", "a", "os", "as", "meu", "minha", "meus", "minhas",
     "isso", "esse", "essa", "este", "esta", "qual", "quais", "depois",
     "posso", "faco", "fazer", "vocês", "voces", "eu", "me", "minha",
+    "tem", "têm", "ter", "há",
 ]
 
 
@@ -63,6 +61,10 @@ def chunk_documents(docs: list[dict]) -> list[dict]:
 
 class Retriever:
     def __init__(self, chunks: list[dict]):
+        # scikit-learn só é importado aqui: assim o build_demo.py usa o chunking deste
+        # módulo sem precisar da biblioteca instalada.
+        from sklearn.feature_extraction.text import TfidfVectorizer
+
         self.chunks = chunks
         self.vectorizer = TfidfVectorizer(
             strip_accents="unicode", stop_words=STOPWORDS_PT, ngram_range=(1, 2)
@@ -70,6 +72,8 @@ class Retriever:
         self.matrix = self.vectorizer.fit_transform([c["text"] for c in chunks])
 
     def search(self, query: str, k: int = 3) -> list[dict]:
+        from sklearn.metrics.pairwise import cosine_similarity
+
         query_vec = self.vectorizer.transform([query])
         scores = cosine_similarity(query_vec, self.matrix)[0]
         ranked = sorted(range(len(scores)), key=lambda i: scores[i], reverse=True)

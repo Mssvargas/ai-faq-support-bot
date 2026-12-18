@@ -1,40 +1,16 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR" translate="no">
 <head>
 <meta charset="UTF-8">
+<meta name="google" content="notranslate">
 <title>Suporte — Loja Fictícia · Argúcia Dados e Decisões</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' width='32' height='32'%3E%3Cpath d='M30 25.5H70L88 43.5L50 89.5L12 43.5Z' style='fill:%23D8B65C'/%3E%3Cpolygon points='38,43.5 50,25.5 62,43.5' style='fill:%23F3E2A6'/%3E%3C/svg%3E">
 <style>
-  /* Argúcia Dados e Decisões: escuro por padrão, claro pelo botão */
+  /* Argúcia Dados e Decisões: claro por padrão, escuro pelo botão */
   .viz-root {
-    color-scheme: dark;
-    --surface-1:      #101518;
-    --surface-page:   #07090b;
-    --page-gradient:  radial-gradient(70% 420px at 50% 0%, rgba(216,182,92,0.09), transparent 70%), #07090b;
-    --text-primary:   #f4f6f5;
-    --text-secondary: #a8b1af;
-    --text-muted:     #828d8b;
-    --grid:           rgba(255,255,255,0.07);
-    --baseline:       rgba(255,255,255,0.20);
-    --border:         rgba(255,255,255,0.09);
-    --series-1:       #d8b65c;
-    --series-1-wash:  rgba(216,182,92,0.12);
-    --series-1-track: rgba(216,182,92,0.18);
-    --bar-base:       #3a4448;
-    --on-accent:      #0b0d11;
-    --good-text:      #35c98a;
-    --slot-orange:    #f06c80;
-    --slot-aqua:      #35c98a;
-    --slot-violet:    #a8b1af;
-    --slot-magenta:   #a8b1af;
-    --sidebar-bg:     #0b0f12;
-    --ag-gold:        #d8b65c;
-    --shadow:         0 1px 2px rgba(0,0,0,.35), 0 18px 40px -20px rgba(0,0,0,.6);
-  }
-  :root[data-theme="light"] .viz-root {
     color-scheme: light;
     --surface-1:      #ffffff;
     --surface-page:   #f7f9fa;
@@ -58,6 +34,31 @@
     --sidebar-bg:     #ffffff;
     --ag-gold:        #a8862f;
     --shadow:         0 1px 2px rgba(7,20,28,.04), 0 12px 32px -18px rgba(7,20,28,.18);
+  }
+  :root[data-theme="dark"] .viz-root {
+    color-scheme: dark;
+    --surface-1:      #101518;
+    --surface-page:   #07090b;
+    --page-gradient:  radial-gradient(70% 420px at 50% 0%, rgba(216,182,92,0.09), transparent 70%), #07090b;
+    --text-primary:   #f4f6f5;
+    --text-secondary: #a8b1af;
+    --text-muted:     #828d8b;
+    --grid:           rgba(255,255,255,0.07);
+    --baseline:       rgba(255,255,255,0.20);
+    --border:         rgba(255,255,255,0.09);
+    --series-1:       #d8b65c;
+    --series-1-wash:  rgba(216,182,92,0.12);
+    --series-1-track: rgba(216,182,92,0.18);
+    --bar-base:       #3a4448;
+    --on-accent:      #0b0d11;
+    --good-text:      #35c98a;
+    --slot-orange:    #f06c80;
+    --slot-aqua:      #35c98a;
+    --slot-violet:    #a8b1af;
+    --slot-magenta:   #a8b1af;
+    --sidebar-bg:     #0b0f12;
+    --ag-gold:        #d8b65c;
+    --shadow:         0 1px 2px rgba(0,0,0,.35), 0 18px 40px -20px rgba(0,0,0,.6);
   }
 
   * { box-sizing: border-box; }
@@ -161,6 +162,18 @@
     font-family: inherit;
     cursor: pointer;
   }
+  .demo-note {
+    margin: 0; padding: 10px 20px; font-size: 12px; line-height: 1.5; color: var(--text-secondary);
+    background: var(--series-1-wash); border-bottom: 1px solid var(--border);
+  }
+  .demo-note strong { color: var(--text-primary); }
+  .suggestions { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px 0; border-top: 1px solid var(--border); }
+  .suggestions button {
+    font: inherit; font-size: 12px; color: var(--text-secondary); background: var(--surface-1);
+    border: 1px solid var(--border); border-radius: 999px; padding: 6px 11px; cursor: pointer;
+  }
+  .suggestions button:hover { color: var(--text-primary); border-color: var(--series-1); }
+  .suggestions + form { border-top: none; }
   button[type="submit"]:disabled { opacity: 0.5; cursor: default; }
 
   /* ---- Argúcia: barra da marca e rodapé de contato ---- */
@@ -170,11 +183,16 @@
   }
   .ag-logo { display: inline-flex; line-height: 0; }
   .ag-logo svg, .ag-foot-brand svg { display: block; max-width: 100%; height: auto; }
-  .ag-back {
-    font-size: 12.5px; color: var(--text-secondary); text-decoration: none;
-    border: 1px solid var(--border); border-radius: 999px; padding: 7px 13px;
+  .ag-pill {
+    display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0;
+    font: inherit; font-size: 13px; line-height: 1; color: var(--text-secondary); text-decoration: none;
+    background: var(--surface-1); border: 1px solid var(--border); border-radius: 999px;
+    padding: 9px 15px; cursor: pointer; box-shadow: var(--shadow);
   }
-  .ag-back:hover { color: var(--text-primary); border-color: var(--series-1); }
+  .ag-pill:hover { color: var(--text-primary); border-color: var(--series-1); }
+  .ag-pill svg { display: block; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .ag-pill .ag-sun, :root[data-theme="dark"] .ag-pill .ag-moon { display: none; }
+  :root[data-theme="dark"] .ag-pill .ag-sun { display: block; }
   .ag-foot {
     width: 100%; max-width: var(--ag-max, 880px); margin: 28px auto 0; padding: 20px 0 8px;
     border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 18px 28px;
@@ -194,7 +212,7 @@
 </head>
 <body>
 <div class="viz-root">
-  <div class="ag-bar"><a class="ag-logo" href="https://arguciadados.com.br" aria-label="Argúcia Dados e Decisões"><svg xmlns="http://www.w3.org/2000/svg" viewBox="24.25 -109.5 752.4 213.12" width="150" height="42" role="img" aria-label="Argúcia"><polygon points="83.12,0 109.38,-39.38 135.62,0" style="fill:var(--ag-gold)"/><g style="fill:none;stroke:var(--ag-gold);stroke-width:4.2;stroke-linejoin:miter;stroke-miterlimit:10"><path d="M65.62 -39.38H153.12L192.5 0L109.38 100.62L26.25 0Z"/><path d="M83.12 0L109.38 100.62L135.62 0"/><path d="M26.25 0H774.65"/></g><path d="M249.95 -41.10 251.15 -43.30H278.35L279.05 -41.10ZM301.65 -16.20Q302.15 -16.20 302.15 -15.60Q302.15 -15.00 301.65 -15.00Q298.75 -15.00 295.70 -15.20Q292.65 -15.40 289.75 -15.40Q286.55 -15.40 284.20 -15.20Q281.85 -15.00 278.95 -15.00Q278.55 -15.00 278.55 -15.60Q278.55 -16.20 278.95 -16.20Q283.85 -16.20 284.95 -17.75Q286.05 -19.30 283.85 -23.90L262.35 -68.60L265.55 -73.40L246.05 -28.20Q243.45 -22.10 245.75 -19.15Q248.05 -16.20 254.35 -16.20Q254.85 -16.20 254.85 -15.60Q254.85 -15.00 254.35 -15.00Q251.35 -15.00 248.85 -15.20Q246.35 -15.40 242.55 -15.40Q238.85 -15.40 236.60 -15.20Q234.35 -15.00 231.15 -15.00Q230.75 -15.00 230.75 -15.60Q230.75 -16.20 231.15 -16.20Q233.85 -16.20 235.85 -17.25Q237.85 -18.30 239.70 -21.10Q241.55 -23.90 243.75 -29.10L265.05 -78.20Q265.15 -78.50 265.75 -78.55Q266.35 -78.60 266.45 -78.20L290.45 -28.70Q292.85 -23.80 294.60 -21.05Q296.35 -18.30 298.05 -17.25Q299.75 -16.20 301.65 -16.20ZM371.45 -15.00Q369.85 -15.00 366.20 -18.85Q362.55 -22.70 357.45 -29.85Q352.35 -37.00 345.95 -46.90L352.65 -49.00Q361.05 -36.90 366.90 -29.70Q372.75 -22.50 377.25 -19.35Q381.75 -16.20 385.85 -16.20Q386.15 -16.20 386.15 -15.60Q386.15 -15.00 385.85 -15.00Q380.25 -15.00 376.70 -15.00Q373.15 -15.00 371.45 -15.00ZM347.45 -77.80Q355.85 -77.80 360.30 -74.25Q364.75 -70.70 364.75 -64.80Q364.75 -59.20 361.55 -54.80Q358.35 -50.40 353.20 -47.90Q348.05 -45.40 342.15 -45.40Q340.95 -45.40 339.65 -45.45Q338.35 -45.50 337.25 -45.60V-23.10Q337.25 -20.20 337.80 -18.70Q338.35 -17.20 340.10 -16.70Q341.85 -16.20 345.35 -16.20Q345.65 -16.20 345.65 -15.60Q345.65 -15.00 345.35 -15.00Q342.85 -15.00 339.85 -15.10Q336.85 -15.20 333.25 -15.20Q329.85 -15.20 326.75 -15.10Q323.65 -15.00 321.15 -15.00Q320.85 -15.00 320.85 -15.60Q320.85 -16.20 321.15 -16.20Q324.55 -16.20 326.30 -16.70Q328.05 -17.20 328.70 -18.70Q329.35 -20.20 329.35 -23.10V-69.40Q329.35 -72.30 328.75 -73.75Q328.15 -75.20 326.45 -75.75Q324.75 -76.30 321.25 -76.30Q321.05 -76.30 321.05 -76.90Q321.05 -77.50 321.25 -77.50Q323.75 -77.50 326.80 -77.35Q329.85 -77.20 333.25 -77.20Q336.45 -77.20 340.45 -77.50Q344.45 -77.80 347.45 -77.80ZM356.55 -61.60Q356.55 -67.20 355.05 -70.35Q353.55 -73.50 350.80 -74.80Q348.05 -76.10 344.35 -76.10Q340.55 -76.10 338.90 -74.75Q337.25 -73.40 337.25 -69.20V-48.10Q338.65 -48.00 340.30 -47.90Q341.95 -47.80 343.15 -47.80Q350.55 -47.80 353.55 -51.20Q356.55 -54.60 356.55 -61.60ZM441.15 -13.80Q432.55 -13.80 425.80 -16.35Q419.05 -18.90 414.40 -23.40Q409.75 -27.90 407.30 -33.80Q404.85 -39.70 404.85 -46.30Q404.85 -53.80 407.70 -59.70Q410.55 -65.60 415.75 -69.85Q420.95 -74.10 427.85 -76.35Q434.75 -78.60 442.85 -78.60Q448.05 -78.60 452.70 -77.70Q457.35 -76.80 460.45 -75.10Q461.35 -74.70 461.45 -74.40Q461.55 -74.10 461.65 -72.80L462.95 -60.40Q462.95 -60.10 462.45 -60.00Q461.95 -59.90 461.75 -60.30Q460.75 -63.40 459.05 -66.35Q457.35 -69.30 454.75 -71.65Q452.15 -74.00 448.60 -75.40Q445.05 -76.80 440.35 -76.80Q432.95 -76.80 426.95 -73.35Q420.95 -69.90 417.45 -63.45Q413.95 -57.00 413.95 -48.00Q413.95 -41.60 415.90 -35.70Q417.85 -29.80 421.65 -25.20Q425.45 -20.60 431.00 -17.95Q436.55 -15.30 443.75 -15.30Q448.25 -15.30 450.90 -16.45Q453.55 -17.60 454.75 -20.25Q455.95 -22.90 455.95 -27.50Q455.95 -32.30 455.35 -34.55Q454.75 -36.80 452.45 -37.50Q450.15 -38.20 444.95 -38.20Q444.35 -38.20 444.35 -39.00Q444.35 -39.80 444.85 -39.80Q451.45 -39.40 456.80 -39.35Q462.15 -39.30 467.95 -39.60Q468.45 -39.60 468.45 -38.90Q468.45 -38.20 467.95 -38.20Q465.85 -38.30 464.85 -37.55Q463.85 -36.80 463.60 -34.30Q463.35 -31.80 463.35 -26.50Q463.35 -23.20 463.55 -21.60Q463.75 -20.00 463.90 -19.25Q464.05 -18.50 464.05 -17.70Q464.05 -17.10 463.85 -16.90Q463.65 -16.70 462.95 -16.50Q457.75 -15.40 452.00 -14.60Q446.25 -13.80 441.15 -13.80ZM544.05 -66.00Q544.05 -71.00 541.80 -73.65Q539.55 -76.30 535.15 -76.30Q534.85 -76.30 534.85 -76.90Q534.85 -77.50 535.15 -77.50Q537.45 -77.50 539.95 -77.35Q542.45 -77.20 545.35 -77.20Q547.85 -77.20 550.30 -77.35Q552.75 -77.50 554.85 -77.50Q555.05 -77.50 555.05 -76.90Q555.05 -76.30 554.85 -76.30Q550.85 -76.30 548.80 -73.65Q546.75 -71.00 546.75 -66.00V-37.70Q546.75 -30.20 543.75 -24.80Q540.75 -19.40 535.35 -16.55Q529.95 -13.70 522.75 -13.70Q515.35 -13.70 509.75 -16.55Q504.15 -19.40 501.05 -24.70Q497.95 -30.00 497.95 -37.30V-69.40Q497.95 -72.30 497.35 -73.75Q496.75 -75.20 495.00 -75.75Q493.25 -76.30 489.85 -76.30Q489.55 -76.30 489.55 -76.90Q489.55 -77.50 489.85 -77.50Q492.35 -77.50 495.35 -77.35Q498.35 -77.20 501.85 -77.20Q505.45 -77.20 508.50 -77.35Q511.55 -77.50 513.85 -77.50Q514.15 -77.50 514.15 -76.90Q514.15 -76.30 513.85 -76.30Q510.45 -76.30 508.70 -75.70Q506.95 -75.10 506.40 -73.60Q505.85 -72.10 505.85 -69.20V-40.80Q505.85 -28.80 511.05 -22.85Q516.25 -16.90 525.45 -16.90Q534.25 -16.90 539.15 -22.35Q544.05 -27.80 544.05 -37.60ZM613.45 -78.60Q617.25 -78.60 620.50 -78.25Q623.75 -77.90 626.60 -77.10Q629.45 -76.30 632.05 -75.00Q632.85 -74.70 633.00 -74.35Q633.15 -74.00 633.25 -72.80L634.55 -60.20Q634.55 -60.00 634.00 -59.85Q633.45 -59.70 633.35 -60.10Q630.85 -68.40 625.75 -72.65Q620.65 -76.90 612.75 -76.90Q604.75 -76.90 598.75 -73.20Q592.75 -69.50 589.35 -62.75Q585.95 -56.00 585.95 -46.80Q585.95 -40.00 588.05 -34.30Q590.15 -28.60 593.90 -24.35Q597.65 -20.10 602.60 -17.80Q607.55 -15.50 613.25 -15.50Q621.25 -15.50 626.20 -19.50Q631.15 -23.50 634.15 -31.70Q634.35 -32.00 634.85 -31.90Q635.35 -31.80 635.35 -31.50L634.25 -20.10Q634.15 -18.90 633.90 -18.60Q633.65 -18.30 632.95 -17.90Q627.85 -15.60 623.20 -14.65Q618.55 -13.70 613.25 -13.70Q602.65 -13.70 594.40 -17.85Q586.15 -22.00 581.45 -29.35Q576.75 -36.70 576.75 -46.40Q576.75 -53.60 579.50 -59.50Q582.25 -65.40 587.25 -69.70Q592.25 -74.00 598.90 -76.30Q605.55 -78.60 613.45 -78.60ZM676.05 -23.10Q676.05 -20.20 676.60 -18.70Q677.15 -17.20 678.90 -16.70Q680.65 -16.20 684.15 -16.20Q684.35 -16.20 684.35 -15.60Q684.35 -15.00 684.15 -15.00Q681.65 -15.00 678.60 -15.10Q675.55 -15.20 671.95 -15.20Q668.45 -15.20 665.35 -15.10Q662.25 -15.00 659.75 -15.00Q659.55 -15.00 659.55 -15.60Q659.55 -16.20 659.75 -16.20Q663.25 -16.20 665.05 -16.70Q666.85 -17.20 667.45 -18.70Q668.05 -20.20 668.05 -23.10V-69.40Q668.05 -72.30 667.45 -73.75Q666.85 -75.20 665.05 -75.75Q663.25 -76.30 659.75 -76.30Q659.55 -76.30 659.55 -76.90Q659.55 -77.50 659.75 -77.50Q662.25 -77.50 665.35 -77.35Q668.45 -77.20 671.95 -77.20Q675.55 -77.20 678.65 -77.35Q681.75 -77.50 684.15 -77.50Q684.35 -77.50 684.35 -76.90Q684.35 -76.30 684.15 -76.30Q680.65 -76.30 678.95 -75.70Q677.25 -75.10 676.65 -73.60Q676.05 -72.10 676.05 -69.20ZM722.45 -41.10 723.65 -43.30H750.85L751.55 -41.10ZM774.15 -16.20Q774.65 -16.20 774.65 -15.60Q774.65 -15.00 774.15 -15.00Q771.25 -15.00 768.20 -15.20Q765.15 -15.40 762.25 -15.40Q759.05 -15.40 756.70 -15.20Q754.35 -15.00 751.45 -15.00Q751.05 -15.00 751.05 -15.60Q751.05 -16.20 751.45 -16.20Q756.35 -16.20 757.45 -17.75Q758.55 -19.30 756.35 -23.90L734.85 -68.60L738.05 -73.40L718.55 -28.20Q715.95 -22.10 718.25 -19.15Q720.55 -16.20 726.85 -16.20Q727.35 -16.20 727.35 -15.60Q727.35 -15.00 726.85 -15.00Q723.85 -15.00 721.35 -15.20Q718.85 -15.40 715.05 -15.40Q711.35 -15.40 709.10 -15.20Q706.85 -15.00 703.65 -15.00Q703.25 -15.00 703.25 -15.60Q703.25 -16.20 703.65 -16.20Q706.35 -16.20 708.35 -17.25Q710.35 -18.30 712.20 -21.10Q714.05 -23.90 716.25 -29.10L737.55 -78.20Q737.65 -78.50 738.25 -78.55Q738.85 -78.60 738.95 -78.20L762.95 -28.70Q765.35 -23.80 767.10 -21.05Q768.85 -18.30 770.55 -17.25Q772.25 -16.20 774.15 -16.20Z" style="fill:var(--text-primary)"/><polygon points="531.59,-96.53 520.1,-85.22 525.41,-81.64" style="fill:var(--ag-gold)"/></svg></a><a class="ag-back" href="https://arguciadados.com.br/#portfolio">← Voltar ao portfólio</a></div>
+  <div class="ag-bar"><a class="ag-logo" href="https://arguciadados.com.br" aria-label="Argúcia Dados e Decisões"><svg xmlns="http://www.w3.org/2000/svg" viewBox="24.25 -109.5 752.4 213.12" width="150" height="42" role="img" aria-label="Argúcia"><polygon points="83.12,0 109.38,-39.38 135.62,0" style="fill:var(--ag-gold)"/><g style="fill:none;stroke:var(--ag-gold);stroke-width:4.2;stroke-linejoin:miter;stroke-miterlimit:10"><path d="M65.62 -39.38H153.12L192.5 0L109.38 100.62L26.25 0Z"/><path d="M83.12 0L109.38 100.62L135.62 0"/><path d="M26.25 0H774.65"/></g><path d="M249.95 -41.10 251.15 -43.30H278.35L279.05 -41.10ZM301.65 -16.20Q302.15 -16.20 302.15 -15.60Q302.15 -15.00 301.65 -15.00Q298.75 -15.00 295.70 -15.20Q292.65 -15.40 289.75 -15.40Q286.55 -15.40 284.20 -15.20Q281.85 -15.00 278.95 -15.00Q278.55 -15.00 278.55 -15.60Q278.55 -16.20 278.95 -16.20Q283.85 -16.20 284.95 -17.75Q286.05 -19.30 283.85 -23.90L262.35 -68.60L265.55 -73.40L246.05 -28.20Q243.45 -22.10 245.75 -19.15Q248.05 -16.20 254.35 -16.20Q254.85 -16.20 254.85 -15.60Q254.85 -15.00 254.35 -15.00Q251.35 -15.00 248.85 -15.20Q246.35 -15.40 242.55 -15.40Q238.85 -15.40 236.60 -15.20Q234.35 -15.00 231.15 -15.00Q230.75 -15.00 230.75 -15.60Q230.75 -16.20 231.15 -16.20Q233.85 -16.20 235.85 -17.25Q237.85 -18.30 239.70 -21.10Q241.55 -23.90 243.75 -29.10L265.05 -78.20Q265.15 -78.50 265.75 -78.55Q266.35 -78.60 266.45 -78.20L290.45 -28.70Q292.85 -23.80 294.60 -21.05Q296.35 -18.30 298.05 -17.25Q299.75 -16.20 301.65 -16.20ZM371.45 -15.00Q369.85 -15.00 366.20 -18.85Q362.55 -22.70 357.45 -29.85Q352.35 -37.00 345.95 -46.90L352.65 -49.00Q361.05 -36.90 366.90 -29.70Q372.75 -22.50 377.25 -19.35Q381.75 -16.20 385.85 -16.20Q386.15 -16.20 386.15 -15.60Q386.15 -15.00 385.85 -15.00Q380.25 -15.00 376.70 -15.00Q373.15 -15.00 371.45 -15.00ZM347.45 -77.80Q355.85 -77.80 360.30 -74.25Q364.75 -70.70 364.75 -64.80Q364.75 -59.20 361.55 -54.80Q358.35 -50.40 353.20 -47.90Q348.05 -45.40 342.15 -45.40Q340.95 -45.40 339.65 -45.45Q338.35 -45.50 337.25 -45.60V-23.10Q337.25 -20.20 337.80 -18.70Q338.35 -17.20 340.10 -16.70Q341.85 -16.20 345.35 -16.20Q345.65 -16.20 345.65 -15.60Q345.65 -15.00 345.35 -15.00Q342.85 -15.00 339.85 -15.10Q336.85 -15.20 333.25 -15.20Q329.85 -15.20 326.75 -15.10Q323.65 -15.00 321.15 -15.00Q320.85 -15.00 320.85 -15.60Q320.85 -16.20 321.15 -16.20Q324.55 -16.20 326.30 -16.70Q328.05 -17.20 328.70 -18.70Q329.35 -20.20 329.35 -23.10V-69.40Q329.35 -72.30 328.75 -73.75Q328.15 -75.20 326.45 -75.75Q324.75 -76.30 321.25 -76.30Q321.05 -76.30 321.05 -76.90Q321.05 -77.50 321.25 -77.50Q323.75 -77.50 326.80 -77.35Q329.85 -77.20 333.25 -77.20Q336.45 -77.20 340.45 -77.50Q344.45 -77.80 347.45 -77.80ZM356.55 -61.60Q356.55 -67.20 355.05 -70.35Q353.55 -73.50 350.80 -74.80Q348.05 -76.10 344.35 -76.10Q340.55 -76.10 338.90 -74.75Q337.25 -73.40 337.25 -69.20V-48.10Q338.65 -48.00 340.30 -47.90Q341.95 -47.80 343.15 -47.80Q350.55 -47.80 353.55 -51.20Q356.55 -54.60 356.55 -61.60ZM441.15 -13.80Q432.55 -13.80 425.80 -16.35Q419.05 -18.90 414.40 -23.40Q409.75 -27.90 407.30 -33.80Q404.85 -39.70 404.85 -46.30Q404.85 -53.80 407.70 -59.70Q410.55 -65.60 415.75 -69.85Q420.95 -74.10 427.85 -76.35Q434.75 -78.60 442.85 -78.60Q448.05 -78.60 452.70 -77.70Q457.35 -76.80 460.45 -75.10Q461.35 -74.70 461.45 -74.40Q461.55 -74.10 461.65 -72.80L462.95 -60.40Q462.95 -60.10 462.45 -60.00Q461.95 -59.90 461.75 -60.30Q460.75 -63.40 459.05 -66.35Q457.35 -69.30 454.75 -71.65Q452.15 -74.00 448.60 -75.40Q445.05 -76.80 440.35 -76.80Q432.95 -76.80 426.95 -73.35Q420.95 -69.90 417.45 -63.45Q413.95 -57.00 413.95 -48.00Q413.95 -41.60 415.90 -35.70Q417.85 -29.80 421.65 -25.20Q425.45 -20.60 431.00 -17.95Q436.55 -15.30 443.75 -15.30Q448.25 -15.30 450.90 -16.45Q453.55 -17.60 454.75 -20.25Q455.95 -22.90 455.95 -27.50Q455.95 -32.30 455.35 -34.55Q454.75 -36.80 452.45 -37.50Q450.15 -38.20 444.95 -38.20Q444.35 -38.20 444.35 -39.00Q444.35 -39.80 444.85 -39.80Q451.45 -39.40 456.80 -39.35Q462.15 -39.30 467.95 -39.60Q468.45 -39.60 468.45 -38.90Q468.45 -38.20 467.95 -38.20Q465.85 -38.30 464.85 -37.55Q463.85 -36.80 463.60 -34.30Q463.35 -31.80 463.35 -26.50Q463.35 -23.20 463.55 -21.60Q463.75 -20.00 463.90 -19.25Q464.05 -18.50 464.05 -17.70Q464.05 -17.10 463.85 -16.90Q463.65 -16.70 462.95 -16.50Q457.75 -15.40 452.00 -14.60Q446.25 -13.80 441.15 -13.80ZM544.05 -66.00Q544.05 -71.00 541.80 -73.65Q539.55 -76.30 535.15 -76.30Q534.85 -76.30 534.85 -76.90Q534.85 -77.50 535.15 -77.50Q537.45 -77.50 539.95 -77.35Q542.45 -77.20 545.35 -77.20Q547.85 -77.20 550.30 -77.35Q552.75 -77.50 554.85 -77.50Q555.05 -77.50 555.05 -76.90Q555.05 -76.30 554.85 -76.30Q550.85 -76.30 548.80 -73.65Q546.75 -71.00 546.75 -66.00V-37.70Q546.75 -30.20 543.75 -24.80Q540.75 -19.40 535.35 -16.55Q529.95 -13.70 522.75 -13.70Q515.35 -13.70 509.75 -16.55Q504.15 -19.40 501.05 -24.70Q497.95 -30.00 497.95 -37.30V-69.40Q497.95 -72.30 497.35 -73.75Q496.75 -75.20 495.00 -75.75Q493.25 -76.30 489.85 -76.30Q489.55 -76.30 489.55 -76.90Q489.55 -77.50 489.85 -77.50Q492.35 -77.50 495.35 -77.35Q498.35 -77.20 501.85 -77.20Q505.45 -77.20 508.50 -77.35Q511.55 -77.50 513.85 -77.50Q514.15 -77.50 514.15 -76.90Q514.15 -76.30 513.85 -76.30Q510.45 -76.30 508.70 -75.70Q506.95 -75.10 506.40 -73.60Q505.85 -72.10 505.85 -69.20V-40.80Q505.85 -28.80 511.05 -22.85Q516.25 -16.90 525.45 -16.90Q534.25 -16.90 539.15 -22.35Q544.05 -27.80 544.05 -37.60ZM613.45 -78.60Q617.25 -78.60 620.50 -78.25Q623.75 -77.90 626.60 -77.10Q629.45 -76.30 632.05 -75.00Q632.85 -74.70 633.00 -74.35Q633.15 -74.00 633.25 -72.80L634.55 -60.20Q634.55 -60.00 634.00 -59.85Q633.45 -59.70 633.35 -60.10Q630.85 -68.40 625.75 -72.65Q620.65 -76.90 612.75 -76.90Q604.75 -76.90 598.75 -73.20Q592.75 -69.50 589.35 -62.75Q585.95 -56.00 585.95 -46.80Q585.95 -40.00 588.05 -34.30Q590.15 -28.60 593.90 -24.35Q597.65 -20.10 602.60 -17.80Q607.55 -15.50 613.25 -15.50Q621.25 -15.50 626.20 -19.50Q631.15 -23.50 634.15 -31.70Q634.35 -32.00 634.85 -31.90Q635.35 -31.80 635.35 -31.50L634.25 -20.10Q634.15 -18.90 633.90 -18.60Q633.65 -18.30 632.95 -17.90Q627.85 -15.60 623.20 -14.65Q618.55 -13.70 613.25 -13.70Q602.65 -13.70 594.40 -17.85Q586.15 -22.00 581.45 -29.35Q576.75 -36.70 576.75 -46.40Q576.75 -53.60 579.50 -59.50Q582.25 -65.40 587.25 -69.70Q592.25 -74.00 598.90 -76.30Q605.55 -78.60 613.45 -78.60ZM676.05 -23.10Q676.05 -20.20 676.60 -18.70Q677.15 -17.20 678.90 -16.70Q680.65 -16.20 684.15 -16.20Q684.35 -16.20 684.35 -15.60Q684.35 -15.00 684.15 -15.00Q681.65 -15.00 678.60 -15.10Q675.55 -15.20 671.95 -15.20Q668.45 -15.20 665.35 -15.10Q662.25 -15.00 659.75 -15.00Q659.55 -15.00 659.55 -15.60Q659.55 -16.20 659.75 -16.20Q663.25 -16.20 665.05 -16.70Q666.85 -17.20 667.45 -18.70Q668.05 -20.20 668.05 -23.10V-69.40Q668.05 -72.30 667.45 -73.75Q666.85 -75.20 665.05 -75.75Q663.25 -76.30 659.75 -76.30Q659.55 -76.30 659.55 -76.90Q659.55 -77.50 659.75 -77.50Q662.25 -77.50 665.35 -77.35Q668.45 -77.20 671.95 -77.20Q675.55 -77.20 678.65 -77.35Q681.75 -77.50 684.15 -77.50Q684.35 -77.50 684.35 -76.90Q684.35 -76.30 684.15 -76.30Q680.65 -76.30 678.95 -75.70Q677.25 -75.10 676.65 -73.60Q676.05 -72.10 676.05 -69.20ZM722.45 -41.10 723.65 -43.30H750.85L751.55 -41.10ZM774.15 -16.20Q774.65 -16.20 774.65 -15.60Q774.65 -15.00 774.15 -15.00Q771.25 -15.00 768.20 -15.20Q765.15 -15.40 762.25 -15.40Q759.05 -15.40 756.70 -15.20Q754.35 -15.00 751.45 -15.00Q751.05 -15.00 751.05 -15.60Q751.05 -16.20 751.45 -16.20Q756.35 -16.20 757.45 -17.75Q758.55 -19.30 756.35 -23.90L734.85 -68.60L738.05 -73.40L718.55 -28.20Q715.95 -22.10 718.25 -19.15Q720.55 -16.20 726.85 -16.20Q727.35 -16.20 727.35 -15.60Q727.35 -15.00 726.85 -15.00Q723.85 -15.00 721.35 -15.20Q718.85 -15.40 715.05 -15.40Q711.35 -15.40 709.10 -15.20Q706.85 -15.00 703.65 -15.00Q703.25 -15.00 703.25 -15.60Q703.25 -16.20 703.65 -16.20Q706.35 -16.20 708.35 -17.25Q710.35 -18.30 712.20 -21.10Q714.05 -23.90 716.25 -29.10L737.55 -78.20Q737.65 -78.50 738.25 -78.55Q738.85 -78.60 738.95 -78.20L762.95 -28.70Q765.35 -23.80 767.10 -21.05Q768.85 -18.30 770.55 -17.25Q772.25 -16.20 774.15 -16.20Z" style="fill:var(--text-primary)"/><polygon points="531.59,-96.53 520.1,-85.22 525.41,-81.64" style="fill:var(--ag-gold)"/></svg></a><a class="ag-pill" href="https://arguciadados.com.br/#portfolio"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>Voltar ao portfólio</a></div>
   <div class="app">
     <header>
       <div>
@@ -202,17 +220,15 @@
         <p>Respondo com base nas políticas de troca, entrega e pagamento da loja.</p>
       </div>
       <div class="header-actions">
-        <button type="button" class="new-chat" id="new-chat" aria-label="Começar nova conversa">
-          <span>＋</span><span>Nova conversa</span>
-        </button>
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema claro/escuro">
-          <span class="icon">☾</span><span class="txt">Modo escuro</span>
-        </button>
+        <button type="button" class="ag-pill" id="new-chat" aria-label="Começar nova conversa"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>Nova conversa</button>
+        <button type="button" class="ag-pill" id="theme-toggle" aria-label="Trocar para o tema escuro"><svg class="ag-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A6.8 6.8 0 0 1 7.8 3.5a6.8 6.8 0 1 0 8.7 8.7Z"/></svg><svg class="ag-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4"/><path d="M10 2v1.8M10 16.2V18M2 10h1.8M16.2 10H18M4.3 4.3l1.3 1.3M14.4 14.4l1.3 1.3M4.3 15.7l1.3-1.3M14.4 5.6l1.3-1.3"/></svg><span class="txt">Modo escuro</span></button>
       </div>
     </header>
+    <p class="demo-note" id="demo-note" hidden><strong>Demonstração no navegador.</strong> O assistente procura nas políticas da loja e responde com o trecho que trata da sua pergunta, citando a fonte. Na versão com servidor, a IA (Groq ou Gemini) redige a resposta a partir desses mesmos trechos.</p>
     <div class="messages" id="messages">
       <div class="msg bot">Oi! Posso ajudar com dúvidas sobre trocas, prazos de entrega, formas de pagamento e mais. O que você quer saber?</div>
     </div>
+    <div class="suggestions" aria-label="Perguntas de exemplo"><button type="button">Posso trocar um produto?</button><button type="button">O frete é grátis?</button><button type="button">Quais formas de pagamento vocês aceitam?</button><button type="button">Posso cancelar meu pedido?</button><button type="button">Vocês têm loja física?</button></div>
     <form id="form">
       <input id="input" placeholder="Digite sua pergunta..." autocomplete="off">
       <button type="submit" id="send">Enviar</button>
@@ -230,6 +246,7 @@
     </footer>
 </div>
 
+<script>/*__DEMO_DATA__*/</script>
 <script>
   const messages = document.getElementById("messages");
   const form = document.getElementById("form");
@@ -259,6 +276,78 @@
     messages.scrollTop = messages.scrollHeight;
   }
 
+  // Static demo (portfolio site): build_demo.py fills window.DEMO with the chunks of sample_docs and
+  // the same TF-IDF search of rag.py (unigrams + bigrams, no accents, PT stopwords) runs in the browser.
+  // Served by app.py, DEMO is undefined and the questions go to /ask, where the AI writes the answer.
+  const DEMO = window.DEMO || null;
+  const LIMIAR = 0.12; // below this similarity the honest answer is "not in the documents"
+
+  function semAcento(s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+
+  function termos(texto, stop) {
+    const palavras = (semAcento(texto).match(/\b\w\w+\b/g) || []).filter(w => !stop.has(w));
+    const lista = palavras.slice();
+    for (let i = 0; i + 1 < palavras.length; i++) lista.push(palavras[i] + " " + palavras[i + 1]);
+    return lista;
+  }
+
+  function criarIndice(chunks, stopwords) {
+    const stop = new Set(stopwords.map(semAcento));
+    const docs = chunks.map(c => termos(c.text, stop));
+    const df = new Map();
+    docs.forEach(d => new Set(d).forEach(t => df.set(t, (df.get(t) || 0) + 1)));
+    const idf = t => Math.log((1 + docs.length) / (1 + (df.get(t) || 0))) + 1;
+    function vetor(lista, soConhecidos) {
+      const v = new Map();
+      lista.forEach(t => { if (!soConhecidos || df.has(t)) v.set(t, (v.get(t) || 0) + 1); });
+      let norma = 0;
+      v.forEach((tf, t) => { const w = tf * idf(t); v.set(t, w); norma += w * w; });
+      norma = Math.sqrt(norma) || 1;
+      v.forEach((w, t) => v.set(t, w / norma));
+      return v;
+    }
+    const vetores = docs.map(d => vetor(d, false));
+    return {
+      buscar(pergunta, k) {
+        const q = vetor(termos(pergunta, stop), true);
+        return vetores
+          .map((v, i) => { let s = 0; q.forEach((w, t) => { if (v.has(t)) s += w * v.get(t); }); return { i, s }; })
+          .filter(r => r.s > 0).sort((a, b) => b.s - a.s).slice(0, k)
+          .map(r => ({ ...chunks[r.i], score: r.s }));
+      },
+    };
+  }
+
+  const indice = DEMO ? criarIndice(DEMO.chunks, DEMO.stopwords) : null;
+
+  function responderLocal(question) {
+    // a section heading alone ("## Entrega") is also a chunk in rag.py: skip the ones with no answer text
+    const melhor = indice.buscar(question, 3).find(c => c.text.split("\n").some(l => l.trim() && !l.startsWith("#")));
+    if (!melhor || melhor.score < LIMIAR) {
+      return { answer: "Não encontrei isso nas políticas da loja. Para esse assunto, o melhor é falar com o atendimento.", sources: [] };
+    }
+    const linhas = melhor.text.split("\n");
+    const categoria = (linhas.find(l => l.startsWith("## ")) || "").replace(/^## /, "");
+    const resposta = linhas.filter(l => !l.startsWith("#")).join(" ").replace(/\s+/g, " ").trim();
+    return { answer: resposta, sources: [{ source: categoria ? `${melhor.source} · ${categoria}` : melhor.source }] };
+  }
+
+  async function perguntar(question) {
+    if (DEMO) return responderLocal(question);
+    const res = await fetch("/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question }),
+    });
+    return res.json();
+  }
+
+  if (DEMO) document.getElementById("demo-note").hidden = false;
+  document.querySelectorAll(".suggestions button").forEach(b => b.addEventListener("click", () => {
+    input.value = b.textContent;
+    form.requestSubmit();
+  }));
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const question = input.value.trim();
@@ -268,12 +357,7 @@
     send.disabled = true;
 
     try {
-      const res = await fetch("/ask", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question }),
-      });
-      const data = await res.json();
+      const data = await perguntar(question);
       addMessage(data.answer, "bot", data.sources);
     } catch (err) {
       addMessage("Erro ao falar com o servidor. O backend está rodando?", "bot");
@@ -283,28 +367,26 @@
   });
 
   (function () {
-    const root = document.documentElement;
-    const btn = document.getElementById("theme-toggle");
-    const icon = btn.querySelector(".icon");
-    const txt = btn.querySelector(".txt");
-
-    function applyTheme(theme) {
-      root.setAttribute("data-theme", theme);
-      icon.textContent = theme === "dark" ? "☀" : "☾";
-      txt.textContent = theme === "dark" ? "Modo claro" : "Modo escuro";
-    }
-
-    let stored = null;
-    try { stored = localStorage.getItem("chat-theme"); } catch (e) {}
-    applyTheme(stored || "dark"); // escuro é o padrão da Argúcia
-
-    btn.addEventListener("click", () => {
-      const current = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
-      const next = current === "dark" ? "light" : "dark";
-      applyTheme(next);
-      try { localStorage.setItem("chat-theme", next); } catch (e) {}
-    });
-  })();
+  // Argúcia theme button: light is the default, dark is the option. The choice is shared by the demos.
+  const KEY = "argucia-demo-theme";
+  const root = document.documentElement;
+  const btn = document.getElementById("theme-toggle");
+  const txt = btn.querySelector(".txt");
+  function applyTheme(theme) {
+    const dark = theme === "dark";
+    root.setAttribute("data-theme", dark ? "dark" : "light");
+    txt.textContent = dark ? "Modo claro" : "Modo escuro";
+    btn.setAttribute("aria-label", dark ? "Trocar para o tema claro" : "Trocar para o tema escuro");
+  }
+  let stored = null;
+  try { stored = localStorage.getItem(KEY); } catch (e) {}
+  applyTheme(stored);
+  btn.addEventListener("click", () => {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+  });
+})();
 </script>
 </body>
 </html>

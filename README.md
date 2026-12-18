@@ -44,6 +44,16 @@ Basta uma das duas chaves de IA pra funcionar (as duas têm plano gratuito):
 - Groq: <https://console.groq.com/keys>
 - Gemini: <https://aistudio.google.com/apikey>
 
+## Demonstração sem servidor (`demo.html`)
+
+Para o portfólio, `python build_demo.py` gera `demo.html`: o mesmo chat, funcionando só
+no navegador, sem servidor e sem chave de API. A página embute os trechos de
+`sample_docs/` e roda a mesma busca TF-IDF do `rag.py`, reescrita em JavaScript. Ela
+responde com o trecho que trata da pergunta, cita a fonte e diz quando não encontra a
+resposta. Na versão com servidor, a IA redige a resposta a partir desses trechos.
+
+Rode o `build_demo.py` de novo sempre que mudar `static/index.html` ou os documentos.
+
 ## Publicar online (Render)
 
 O projeto já vem com `render.yaml` pronto (Render lê esse arquivo
@@ -86,8 +96,9 @@ Python, FastAPI, scikit-learn (TF-IDF), Groq + Gemini (APIs gratuitas).
 
 ## Identidade visual e contato
 
-As telas seguem o design system da **Argúcia Dados e Decisões**: fundo escuro, latão como
-única cor de destaque, fonte Inter e o logo da marca. O botão no topo troca para o tema claro.
+As telas seguem o design system da **Argúcia Dados e Decisões**: latão como única cor de
+destaque, fonte Inter e o logo da marca. O tema claro é o padrão; o botão no topo troca para o
+escuro, e o outro botão volta ao portfólio no site.
 
 - Site: <https://arguciadados.com.br>
 - WhatsApp: [(54) 99115-6533](https://wa.me/5554991156533)
